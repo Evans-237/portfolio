@@ -122,8 +122,8 @@ const certData=credentials.map(c=>{
 });
 const gallery=certData.filter(c=>c.slug);
 const certPath=c=>"assets/certificates/"+c.slug;
-const socials=[["GitHub","https://github.com/Evans-237",'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.55 9.55 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>'],["LinkedIn","https://www.linkedin.com/in/evann/",'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 6h3v9H7Zm1.5-4A1.5 1.5 0 1 0 8.5 8a1.5 1.5 0 0 0 0-3ZM12 9v9h3v-4.9c0-2.4 3-2.4 3 0V18h3v-5.7c0-4.3-4.8-4.2-6-2.3V9Z"/></svg>'],["Email","mailto:evan.nguebou@outlook.com",'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>']];
-function socialLinks(iconOnly=false){return socials.map(([name,link,icon])=>'<a class="'+(iconOnly?"icon-link":"pill-btn")+'" aria-label="'+name+'" href="'+esc(link)+'"'+(name!=="Email"?' target="_blank" rel="noopener noreferrer"':'')+'>'+icon+(iconOnly?"":esc(name))+'</a>').join("")}
+const socials=[["GitHub","https://github.com/Evans-237",'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.55 9.55 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>'],["LinkedIn","https://www.linkedin.com/in/evann/",'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 6h3v9H7Zm1.5-4A1.5 1.5 0 1 0 8.5 8a1.5 1.5 0 0 0 0-3ZM12 9v9h3v-4.9c0-2.4 3-2.4 3 0V18h3v-5.7c0-4.3-4.8-4.2-6-2.3V9Z"/></svg>'],["nguebouevans@gmail.com","mailto:nguebouevans@gmail.com",'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>'],["evan.nguebou@outlook.com","mailto:evan.nguebou@outlook.com",'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>']];
+function socialLinks(iconOnly=false){return socials.map(([name,link,icon])=>'<a class="'+(iconOnly?"icon-link":"pill-btn")+'" aria-label="'+esc(name)+'" title="'+esc(name)+'" href="'+esc(link)+'"'+(!link.startsWith("mailto:")?' target="_blank" rel="noopener noreferrer"':'')+'>'+icon+(iconOnly?"":esc(name))+'</a>').join("")}
 function projectCard(p){
  return '<article class="project-card"><a class="project-visual" href="#project/'+esc(p.id)+'" aria-label="View '+esc(p.title)+'"><div class="architecture">'+diagram(p.arch,false)+'</div></a><div class="project-caption"><div class="photo-indicator"></div><div class="project-description"><h2>'+esc(p.title)+'</h2><div><img class="project-avatar" src="assets/evan.webp" alt=""><p>'+esc(p.summary)+'</p><a class="text-link" href="#project/'+esc(p.id)+'">View case study <span aria-hidden="true">›</span></a></div></div></div></article>';
 }
@@ -164,6 +164,24 @@ $("#dialog-prev").onclick=()=>{galleryIndex=(galleryIndex+gallery.length-1)%gall
 $("#dialog-next").onclick=()=>{galleryIndex=(galleryIndex+1)%gallery.length;updateDialog()};
 $("#cert-dialog").addEventListener("click",e=>{if(e.target===$("#cert-dialog"))$("#cert-dialog").close()});
 document.addEventListener("click",e=>{const el=e.target.closest("[data-cert]");if(el)showCertificate(el.dataset.cert)});
+const trainingItems=$$("[data-training]");
+let trainingIndex=0;
+function updateTraining(){
+ const item=trainingItems[trainingIndex];
+ const img=item.querySelector("img");
+ $("#training-dialog-title").textContent=item.querySelector("span").textContent;
+ $("#training-img").src=img.src;
+ $("#training-img").alt=img.alt;
+ $("#training-original").href=img.src;
+}
+trainingItems.forEach((item,i)=>item.addEventListener("click",()=>{
+ trainingIndex=i;updateTraining();
+ const dialog=$("#training-dialog");if(!dialog.open)dialog.showModal();
+}));
+$("#training-close").onclick=()=>$("#training-dialog").close();
+$("#training-prev").onclick=()=>{trainingIndex=(trainingIndex+trainingItems.length-1)%trainingItems.length;updateTraining()};
+$("#training-next").onclick=()=>{trainingIndex=(trainingIndex+1)%trainingItems.length;updateTraining()};
+$("#training-dialog").addEventListener("click",e=>{if(e.target===$("#training-dialog"))$("#training-dialog").close()});
 function route(){
  const raw=location.hash.slice(1)||"home";
  let page=raw.split("/")[0];
@@ -171,20 +189,16 @@ function route(){
  else if(!["home","about","projects","certifications","gallery"].includes(page))page="home";
  $$(".view").forEach(v=>v.hidden=v.id!==page);
  $$("[data-nav]").forEach(a=>{if(a.dataset.nav===(page==="project-detail"?"projects":page))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- document.title=(page==="home"?"Evan Nguebou's Portfolio":page==="project-detail"?$("#detail-content h1").textContent+" | Evan Nguebou":page.charAt(0).toUpperCase()+page.slice(1)+" | Evan Nguebou");
+ document.title=(page==="home"?"Evan Nguebou's Portfolio":page==="project-detail"?$("#detail-content h1").textContent+" | Evan Nguebou":(page==="certifications"?"Selected Certifications":page.charAt(0).toUpperCase()+page.slice(1))+" | Evan Nguebou");
  window.scrollTo({top:0,behavior:"instant"});
 }
 $("#home-projects").innerHTML=projects.slice(0,2).map(projectCard).join("");
 $("#project-grid").innerHTML=projects.map(projectCard).join("");
-$("#recent-certs").innerHTML=certData.slice(0,3).map(recentCert).join("");
-$("#about-certs").innerHTML=[certData[1],certData[6],certData[18],certData[9]].map(certRow).join("");
-$("#gallery-grid").innerHTML=gallery.map(c=>'<button type="button" class="gallery-item" data-cert="'+esc(c.slug)+'"><img src="'+certPath(c)+'.png" loading="lazy" alt="'+esc(c.title)+'"><span>'+esc(c.title)+'</span></button>').join("");
 for(const id of ["#home-socials","#about-socials"])$(id).innerHTML=socialLinks();
 $("#footer-socials").innerHTML=socialLinks(true);
 for(const name of ["All","Cloud","DevOps","Security","Networking","Systems","Data & AI","Education"]){
  const btn=document.createElement("button");btn.textContent=name;btn.className="filter";btn.setAttribute("aria-pressed",name==="All"?"true":"false");btn.onclick=()=>{category=name;$$(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));renderCerts()};$("#cert-filters").append(btn)
 }
 $("#cert-search").addEventListener("input",renderCerts);
-$$("[data-jump]").forEach(b=>b.onclick=()=>{const targets={intro:".about-intro",certs:".about-section",skills:"#skills"};$(targets[b.dataset.jump]).scrollIntoView({behavior:"smooth",block:"start"})});
 function clock(){$("#clock").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date())}
 clock();setInterval(clock,1000);renderCerts();addEventListener("hashchange",route);route();

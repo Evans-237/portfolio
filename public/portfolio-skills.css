@@ -1,0 +1,22 @@
+:root{--bg:#000;--muted:#bcbcc4;--border:rgba(255,255,255,.16);--panel:rgba(255,255,255,.06)}
+html,body{background:#000}
+body::before{background:radial-gradient(circle,rgba(255,255,255,.09) .65px,transparent .8px) 0 0/24px 24px;opacity:.45}
+.nav{background:rgba(10,10,12,.86)}
+#home::before{background:linear-gradient(90deg,#000 12%,rgba(0,0,0,.88) 48%,rgba(0,0,0,.7) 100%),linear-gradient(0deg,#000 2%,transparent 48%),url("assets/workspace.jpeg") center 48%/cover no-repeat}
+.closing{background:#080808}
+dialog{background:#111;border-color:#555}
+.skills-section{max-width:938px;width:calc(100% - 64px);margin:0 auto 112px}
+.skills-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:30px}
+.skills-eyebrow{display:block;color:#e9b4c4;font-size:12px;letter-spacing:.14em;font-weight:700;margin-bottom:10px}
+.skills-heading h2{font-size:36px;white-space:nowrap}
+.skills-heading>p{max-width:345px;font-size:15px}
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skills-card{background:#0c0c0e;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s}
+.skills-card:hover{border-color:rgba(233,180,196,.5);transform:translateY(-3px)}
+.skills-card h3{font-size:18px;margin-bottom:10px}
+.skills-card p{font-size:14px;min-height:66px;color:#bcbcc4}
+.skills-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 0;padding:0}
+.skills-card li{margin:0;padding:5px 9px;border:1px solid rgba(255,255,255,.14);border-radius:999px;color:#e6e6e9;font-size:12px;line-height:1.35}
+@media(max-width:800px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-heading{align-items:start;flex-direction:column;gap:12px}}
+@media(max-width:540px){.skills-section{width:calc(100% - 40px);margin-bottom:75px}.skills-grid{grid-template-columns:1fr}.skills-heading h2{font-size:30px;white-space:normal}.skills-card p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.skills-card{transition:none}.skills-card:hover{transform:none}}

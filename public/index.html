@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d0a00">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Evan Nguebou's personal portfolio — Cloud Engineering, DevOps, Cybersecurity, projects and professional certifications.">
 <title>Evan Nguebou's Portfolio</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="portfolio-v14.css">
+<link rel="stylesheet" href="portfolio-skills.css">
+<script defer src="portfolio-v14.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -18,7 +19,6 @@
     <a href="#about" data-nav="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6 18c.5-5 11.5-5 12 0"/></svg>About</a>
     <a href="#projects" data-nav="projects"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18M3 12h18"/></svg>Projects</a>
     <a href="#certifications" data-nav="certifications"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="1"/><path d="M8 3v11l4-2 4 2V3M5 17h15"/></svg>Certifications</a>
-    <a href="#gallery" data-nav="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg>Gallery</a>
   </nav>
   <time id="clock">ET</time>
 </header>
@@ -26,18 +26,39 @@
   <section class="view" id="home">
     <div class="hero content">
       <div class="hero-copy">
-      <h1>Cloud Engineering &amp; DevSecOps</h1>
-      <p class="lede">I’m Evan Nguebou, a Computer Science student at the University of Maryland. I design cloud-native applications, automate infrastructure, and implement security controls using AWS, Terraform, Docker, and Kubernetes. Explore my technical projects, certifications, and hands-on implementations.</p>
+      <h1>Cloud Engineering, Cybersecurity &amp; DevSecOps</h1>
+      <p class="lede">I’m Evan Nguebou, a Computer Science student at the University of Maryland. I build cloud-native applications and automate infrastructure with a focus on cybersecurity, secure configuration, and resilient systems. My work brings together AWS, Terraform, Docker, Kubernetes, and hands-on security practices.</p>
       <a class="pill-btn about-pill" href="#about"><img src="assets/evan.webp" alt="">About me</a>
+      <section class="tech-stack" aria-labelledby="tech-stack-title">
+        <h2 id="tech-stack-title">Tools &amp; technologies</h2>
+        <ul class="tech-logos">
+          <li class="tech-logo" style="--i:0"><img class="aws-logo" src="assets/technologies/aws.svg" width="42" height="32" alt=""><span>AWS</span></li>
+          <li class="tech-logo" style="--i:1"><svg width="36" height="36" aria-hidden="true" focusable="false" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="azure-original-a" x1="60.919" y1="9.602" x2="18.667" y2="134.423" gradientUnits="userSpaceOnUse"><stop stop-color="#114A8B"/><stop offset="1" stop-color="#0669BC"/></linearGradient><linearGradient id="azure-original-b" x1="74.117" y1="67.772" x2="64.344" y2="71.076" gradientUnits="userSpaceOnUse"><stop stop-opacity=".3"/><stop offset=".071" stop-opacity=".2"/><stop offset=".321" stop-opacity=".1"/><stop offset=".623" stop-opacity=".05"/><stop offset="1" stop-opacity="0"/></linearGradient><linearGradient id="azure-original-c" x1="68.742" y1="5.961" x2="115.122" y2="129.525" gradientUnits="userSpaceOnUse"><stop stop-color="#3CCBF4"/><stop offset="1" stop-color="#2892DF"/></linearGradient></defs><path d="M46.09.002h40.685L44.541 125.137a6.485 6.485 0 01-6.146 4.413H6.733a6.482 6.482 0 01-5.262-2.699 6.474 6.474 0 01-.876-5.848L39.944 4.414A6.488 6.488 0 0146.09 0z" fill="url(#azure-original-a)" transform="translate(.587 4.468) scale(.91904)"/><path d="M97.28 81.607H37.987a2.743 2.743 0 00-1.874 4.751l38.1 35.562a5.991 5.991 0 004.087 1.61h33.574z" fill="#0078d4"/><path d="M46.09.002A6.434 6.434 0 0039.93 4.5L.644 120.897a6.469 6.469 0 006.106 8.653h32.48a6.942 6.942 0 005.328-4.531l7.834-23.089 27.985 26.101a6.618 6.618 0 004.165 1.519h36.396l-15.963-45.616-46.533.011L86.922.002z" fill="url(#azure-original-b)" transform="translate(.587 4.468) scale(.91904)"/><path d="M98.055 4.408A6.476 6.476 0 0091.917.002H46.575a6.478 6.478 0 016.137 4.406l39.35 116.594a6.476 6.476 0 01-6.137 8.55h45.344a6.48 6.48 0 006.136-8.55z" fill="url(#azure-original-c)" transform="translate(.587 4.468) scale(.91904)"/></svg><span>Azure</span></li>
+          <li class="tech-logo" style="--i:2"><img src="assets/technologies/googlecloud.svg" width="36" height="36" alt=""><span>Google Cloud</span></li>
+          <li class="tech-logo" style="--i:3"><img src="assets/technologies/kubernetes.svg" width="36" height="36" alt=""><span>Kubernetes</span></li>
+          <li class="tech-logo" style="--i:4"><img src="assets/technologies/terraform.svg" width="36" height="36" alt=""><span>Terraform</span><div class="bash-item"><svg class="bash-mark" aria-hidden="true" focusable="false" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#293138" d="M112.205 26.129 71.8 2.142A15.326 15.326 0 0 0 64.005 0c-2.688 0-5.386.717-7.796 2.152L15.795 26.14C10.976 28.999 8 34.289 8 40.018v47.975c0 5.729 2.967 11.019 7.796 13.878L56.2 125.858A15.193 15.193 0 0 0 63.995 128a15.32 15.32 0 0 0 7.796-2.142l40.414-23.987c4.819-2.86 7.796-8.16 7.796-13.878V40.007c0-5.718-2.967-11.019-7.796-13.878zm-31.29 74.907.063 3.448c0 .418-.267.889-.588 1.06l-2.046 1.178c-.321.16-.6-.032-.6-.45l-.032-3.394c-1.745.728-3.523.9-4.647.45-.214-.086-.31-.397-.225-.76l.739-3.117c.064-.246.193-.493.364-.643a.726.726 0 0 1 .193-.139c.117-.064.235-.075.332-.032 1.22.407 2.773.214 4.272-.535 1.907-.964 3.18-2.913 3.16-4.84-.022-1.757-.964-2.474-3.267-2.496-2.934.01-5.675-.567-5.718-4.894-.032-3.555 1.81-7.26 4.744-9.595l-.032-3.48c0-.428.257-.9.589-1.07l1.98-1.264c.322-.161.6.042.6.46l.033 3.48c1.456-.578 2.72-.738 3.865-.47.247.063.364.406.257.802l-.77 3.084a1.372 1.372 0 0 1-.354.622.825.825 0 0 1-.203.15c-.108.053-.204.064-.3.053-.525-.118-1.767-.385-3.727.6-2.056 1.038-2.773 2.827-2.763 4.155.022 1.585.825 2.066 3.63 2.11 3.738.063 5.344 1.691 5.387 5.45.053 3.684-1.917 7.657-4.937 10.077zm28.206-64.787L70.89 59.86c-4.765 2.784-8.278 5.911-8.288 11.662v47.107c0 3.437 1.392 5.665 3.523 6.318a12.81 12.81 0 0 1-2.12.204c-2.239 0-4.445-.61-6.383-1.757L17.219 99.408c-3.951-2.345-6.403-6.725-6.403-11.426V40.007c0-4.7 2.452-9.08 6.403-11.426L57.634 4.594a12.555 12.555 0 0 1 6.382-1.756c2.238 0 4.444.61 6.382 1.756l40.415 23.987c3.33 1.981 5.579 5.397 6.21 9.242-1.36-2.86-4.38-3.63-7.902-1.574z"/><path fill="#4fa847" d="m101.614 92.619-10.066 6.018c-.268.16-.46.332-.46.653v2.635c0 .32.214.46.481.3l10.216-6.212c.268-.16.31-.45.31-.77v-2.324c0-.322-.213-.45-.481-.3z"/></svg><span>Bash</span></div></li>
+          <li class="tech-logo" style="--i:5"><img src="assets/technologies/docker.svg" width="36" height="36" alt=""><span>Docker</span></li>
+          <li class="tech-logo" style="--i:6"><img src="assets/technologies/githubactions.svg" width="36" height="36" alt=""><span>GitHub Actions</span></li>
+          <li class="tech-logo" style="--i:7"><img src="assets/technologies/argocd.svg" width="36" height="36" alt=""><span>Argo CD</span></li>
+          <li class="tech-logo" style="--i:8"><img src="assets/technologies/grafana.svg" width="36" height="36" alt=""><span>Grafana</span></li>
+          <li class="tech-logo" style="--i:9"><img src="assets/technologies/python.svg" width="36" height="36" alt=""><span>Python</span></li>
+          <li class="tech-logo" style="--i:10"><img src="assets/technologies/c.svg" width="36" height="36" alt=""><span>C</span></li>
+          <li class="tech-logo" style="--i:11"><img src="assets/technologies/ocaml.svg" width="36" height="36" alt=""><span>OCaml</span></li>
+        </ul>
+      </section>
       </div>
     </div>
+    <section class="skills-section" aria-labelledby="skills-heading">
+      <div class="skills-heading"><div><span class="skills-eyebrow">EXPERTISE</span><h2 id="skills-heading">Skills &amp; Knowledge</h2></div><p>Technical capabilities developed through hands-on projects, certifications, and continued learning.</p></div>
+      <div class="skills-grid">
+        <article class="skills-card"><h3>Cloud &amp; Infrastructure</h3><p>Building and managing reliable cloud infrastructure.</p><ul><li>AWS &amp; Azure</li><li>Cloud architecture</li><li>IAM &amp; access control</li><li>Serverless applications</li></ul></article>
+        <article class="skills-card"><h3>DevOps &amp; Containers</h3><p>Automating infrastructure and deploying cloud-native applications.</p><ul><li>Terraform &amp; IaC</li><li>Docker</li><li>Kubernetes</li><li>CI/CD &amp; GitHub Actions</li></ul></article>
+        <article class="skills-card"><h3>Cybersecurity &amp; Networking</h3><p>Securing systems and troubleshooting network services.</p><ul><li>Security monitoring</li><li>System hardening</li><li>Incident response</li><li>TCP/IP, DNS &amp; VLANs</li></ul></article>
+        <article class="skills-card"><h3>Systems &amp; Programming</h3><p>Using systems and programming tools to solve technical problems.</p><ul><li>Linux &amp; Windows</li><li>Python</li><li>C &amp; OCaml</li><li>Bash &amp; PowerShell</li></ul></article>
+      </div>
+    </section>
     <div class="project-container" id="home-projects"></div>
-    <div class="home-credentials">
-      <h2>Selected certifications</h2>
-      <div class="recent-certs" id="recent-certs"></div>
-      <a class="text-link" href="#certifications">View all certifications <span aria-hidden="true">›</span></a>
-    </div>
-    <div class="closing"><h2>Connect with me</h2><p>Explore my work on GitHub or connect with me on LinkedIn.</p><div class="social-pills" id="home-socials"></div></div>
+    <div class="closing"><h2>Connect with me</h2><p>Explore my work on GitHub, connect with me on LinkedIn, or reach out by email.</p><div class="social-pills" id="home-socials"></div></div>
   </section>
   <section class="view" id="about" hidden>
     <div class="content about-layout">
@@ -47,16 +68,27 @@
       </aside>
       <article class="about-intro">
         <h1>Evan Nguebou</h1>
-        <div class="subtitle">Cloud Engineering &amp; DevSecOps</div>
+        <div class="subtitle">Cloud Engineering · Cybersecurity · DevSecOps</div>
         <div class="social-pills" id="about-socials"></div>
-        <p class="about-bio">I am a Computer Science student at the University of Maryland with a background in Mathematics &amp; Statistics and an A.S. in Computer Science with High Honors from Prince George’s Community College. My technical focus is cloud architecture, infrastructure automation, DevSecOps, and cybersecurity. I build and document practical solutions using AWS, Terraform, containers, Kubernetes, and identity and access controls. My broader background includes technology consulting, technical instruction, and research (UMD iConsultancy Consulting Analyst, PGCC IT, Cloud &amp; Mathematics Tutor, and UMBC Undergraduate Researcher). I combine disciplined problem-solving, clear technical communication, and hands-on engineering.</p>
-        <div class="about-section">
-          <h2>Certifications</h2>
-          <div id="about-certs"></div>
-          <a class="text-link" href="#certifications">View all certifications <span aria-hidden="true">›</span></a>
+        <div class="about-story">
+          <p class="about-bio">I’m Evan Nguebou, a Computer Science student at the University of Maryland with a background in Mathematics &amp; Statistics and an A.S. in Computer Science with High Honors from Prince George’s Community College. My interest in technology comes from understanding how systems work, how they can be protected, and how to turn that knowledge into practical solutions.</p>
+          <p>Beyond my university studies, I have built my technical foundation through independent learning and structured training on Udemy and EazyTraining. My coursework and ongoing study span AWS architecture and SysOps, Microsoft Azure administration, Linux system administration, Terraform and Terragrunt, Kubernetes platform engineering, cybersecurity, enterprise DevOps, and MLOps. I deliberately combine theory with hands-on implementation rather than limiting my learning to the classroom.</p>
+          <p>My personal technical workspace is where I put these concepts into practice. I provision cloud resources, automate infrastructure, deploy containerized applications, experiment with Kubernetes, troubleshoot systems, and document my implementations. My experience in consulting, technical tutoring, and research (UMD iConsultancy Consulting Analyst, PGCC IT, Cloud &amp; Mathematics Tutor, and UMBC Undergraduate Researcher) has also strengthened my ability to approach problems methodically and communicate technical ideas clearly.</p>
+          <p>I continue to develop my expertise in cloud engineering, DevSecOps, and platform engineering, with a particular interest in cybersecurity, secure cloud infrastructure, and reliable, repeatable systems.</p>
         </div>
+        <section class="about-languages" aria-labelledby="languages-heading">
+          <h2 id="languages-heading">Languages</h2>
+          <dl class="language-list">
+            <div><dt>French</dt><dd>Native</dd></div>
+            <div><dt>English</dt><dd>Native</dd></div>
+            <div><dt>Italian</dt><dd>Elementary</dd></div>
+          </dl>
+        </section>
+        <figure class="about-workspace">
+          <img src="assets/workspace.jpeg" alt="My personal technical workspace with multiple monitors, a terminal, and a desktop computer" width="1152" height="1536" loading="lazy">
+          <figcaption>My personal technical workspace.</figcaption>
+        </figure>
       </article>
-      <div class="about-toc"><button data-jump="intro">Introduction</button><button data-jump="certs">Certifications</button></div>
     </div>
   </section>
   <section class="view" id="projects" hidden>
@@ -67,7 +99,7 @@
   </section>
   <section class="view" id="certifications" hidden>
     <div class="content cert-page">
-      <h1>Certifications</h1>
+      <h1>Selected Certifications</h1>
       <p class="lede">Industry credentials and technical training in cloud architecture, infrastructure automation, cybersecurity, networking, and systems administration.</p>
       <div class="cert-controls"><div class="filterbar" id="cert-filters" role="group" aria-label="Filter credentials"></div><label class="searchbox"><span>⌕</span><input id="cert-search" type="search" placeholder="Search certifications..." aria-label="Search certifications"></label></div>
       <p class="result-count" id="cert-count" aria-live="polite"></p>
@@ -77,8 +109,16 @@
   </section>
   <section class="view" id="gallery" hidden>
     <div class="gallery-page">
-      <h1>Credential gallery</h1>
-      <div id="gallery-grid" class="gallery-grid"></div>
+      <h1>Gallery</h1>
+      <p class="gallery-description">Selected coursework and training from Udemy and EazyTraining.</p>
+      <div class="gallery-grid">
+        <button type="button" class="gallery-item" data-training="0" aria-label="Enlarge Udemy — technical coursework"><img src="assets/training/udemy-courses.jpeg" width="1290" height="1600" loading="lazy" alt="AWS architecture, Terraform, Linux, security and Azure administration course progress"><span>Udemy — technical coursework</span></button>
+        <button type="button" class="gallery-item" data-training="1" aria-label="Enlarge Platform Engineer Kubernetes"><img src="assets/training/kubernetes-platform.jpeg" width="1290" height="1662" loading="lazy" alt="EazyTraining — Kubernetes platform engineering"><span>Platform Engineer Kubernetes</span></button>
+        <button type="button" class="gallery-item" data-training="2" aria-label="Enlarge AWS Architecture &amp; SysOps"><img src="assets/training/aws-architecture-sysops.jpeg" width="1290" height="1586" loading="lazy" alt="EazyTraining — AWS architecture and systems operations"><span>AWS Architecture &amp; SysOps</span></button>
+        <button type="button" class="gallery-item" data-training="3" aria-label="Enlarge Terragrunt for DevOps"><img src="assets/training/terragrunt-devops.jpeg" width="1290" height="1672" loading="lazy" alt="EazyTraining — Terragrunt for DevOps"><span>Terragrunt for DevOps</span></button>
+        <button type="button" class="gallery-item" data-training="4" aria-label="Enlarge MLOps"><img src="assets/training/mlops.jpeg" width="1290" height="1547" loading="lazy" alt="EazyTraining — Machine Learning Operations"><span>MLOps</span></button>
+        <button type="button" class="gallery-item" data-training="5" aria-label="Enlarge Enterprise Cloud, DevOps, DevSecOps, Data &amp; AI"><img src="assets/training/enterprise-projects.jpeg" width="1290" height="1820" loading="lazy" alt="EazyTraining — enterprise technical projects"><span>Enterprise Cloud, DevOps, DevSecOps, Data &amp; AI</span></button>
+      </div>
     </div>
   </section>
 </main>
@@ -86,6 +126,11 @@
   <div class="dialog-top"><strong id="cert-dialog-title"></strong><button id="dialog-close" aria-label="Close certificate">×</button></div>
   <img id="dialog-img" alt="">
   <div class="dialog-actions"><button id="dialog-prev" class="pill-btn">Previous</button><a id="dialog-pdf" class="pill-btn" target="_blank" rel="noopener noreferrer">Open certificate PDF</a><button id="dialog-next" class="pill-btn">Next</button></div>
+</dialog>
+<dialog id="training-dialog" aria-labelledby="training-dialog-title">
+  <div class="dialog-top"><strong id="training-dialog-title"></strong><button id="training-close" type="button" aria-label="Close screenshot">×</button></div>
+  <img id="training-img" alt="">
+  <div class="dialog-actions"><button id="training-prev" class="pill-btn" type="button">Previous</button><a id="training-original" class="pill-btn" target="_blank" rel="noopener noreferrer">Open full image</a><button id="training-next" class="pill-btn" type="button">Next</button></div>
 </dialog>
 <footer><div class="footer-inner"><span>© 2026 / Evan Nguebou / <a href="https://once-ui.com/templates/magic-portfolio" target="_blank" rel="noopener noreferrer">Once UI</a> <span class="footer-license">(<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">adapted template</a>)</span></span><div class="footer-socials" id="footer-socials"></div></div></footer>
 </body>
