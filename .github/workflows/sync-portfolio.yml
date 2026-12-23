@@ -1,0 +1,133 @@
+name: Sync and publish portfolio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/sync-portfolio.yml]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  sync-and-publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify the requested portfolio version
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin='https://evan-nguebou-portfolio.dicedokapi128.chatgpt.site'
+          mkdir -p /tmp/portfolio-sync
+          cat > /tmp/portfolio-checksums <<'CHECKSUMS'
+          568c026187793f97cf5ab61e4713e74daa36f7176c5c0342d9d08789b847c347  app.js
+          901dcd0d3f3f105bc2d8a382a936ecebcccda081b9a36f5aad4f4e5ddebb4fee  assets/certificates/as-computer-science.pdf
+          05ef1594627be9874c2333205408645b989309a5daef02c41828a14732813422  assets/certificates/as-computer-science.png
+          8d6634104e4634dd77cd1ad5a84676fa80ddb6d0fc18e787664388453627f46b  assets/certificates/aws-solutions-architect.pdf
+          0a879efa204e062d1089a337508c1e076029e801bc9d071b6622335ce3b001f9  assets/certificates/aws-solutions-architect.png
+          ba193188e90d073816bed1187d8de7159eb00dc1bbea0ee7786589dfd8825ca5  assets/certificates/azure-fundamentals.pdf
+          fd87d00712e40bc943809ea5124b6309057a2b46b547c2599db7fd40a8542e2b  assets/certificates/azure-fundamentals.png
+          385ba26b9ff36e193e312347ccda10ba989e9cf71a873879d18a1b76240d9347  assets/certificates/cisco-ccst.pdf
+          65d64fab515e726d2362583c8bf4d4ebc20507a66f4878be2714c723a1656071  assets/certificates/cisco-ccst.png
+          93dad479e1a525c07f4f6f8f0f3ae023a620e15028e0ef3926d3322f08f739e9  assets/certificates/cka.pdf
+          e434f003aae59feb0a84284a95a0fc9e6670c960a1d92d71dad53b6c1c34ae94  assets/certificates/cka.png
+          61b32a46c04785bb586a54b688d6444137278b24041f38f30e0633d6a4b6728e  assets/certificates/comptia-ccap.pdf
+          da1657af36ca49282b285bf16c9841869abe2c0c0dd84ec6aed299408212cee1  assets/certificates/comptia-ccap.png
+          487d114924772b24c22f96643df69172d7f737292e0a30a23acea0cd737f52bf  assets/certificates/comptia-cloud-plus.pdf
+          79567e4336555f45ef39cc525bdcba3bb223fd12507a485275338f395b403cd5  assets/certificates/comptia-cloud-plus.png
+          32a7f40b966d9182177835e8eb06233eb005e19192c6548b686d2feae3944093  assets/certificates/comptia-csae.pdf
+          13e6a8ddce5281074614a4e08653d9e801c052c1ee2d3b987671f2a0baf8af70  assets/certificates/comptia-csae.png
+          f7ab383be6e04803c14a96b41a063a6eaf77e49d9a12bb1fbe8b5c62e247e95f  assets/certificates/comptia-cscp.pdf
+          89944df2af3a8f0d3efcee1c84f3e8e4259516eeaf23aa5f19ce1ae2abae666c  assets/certificates/comptia-cscp.png
+          cf966a660194b2ee937360c38528e6a9d7914bddf555451ea261a01e264cc1d0  assets/certificates/comptia-cysa-plus.pdf
+          a5604476eb7b2ddad22fc5c2f9124adb9b9c84e830a4ca261369b276e617113e  assets/certificates/comptia-cysa-plus.png
+          81c5b9f9555ff2bcd43a809dfe492ff75df86f763ed6c5c50a9e5b9dfc15cd90  assets/certificates/comptia-data-plus.pdf
+          79148cd55364b0496c832e031e0e7f55b0edda6f877ac9971a4d4ac625f9544a  assets/certificates/comptia-data-plus.png
+          1b117c328bd0ad2a6debfcc5ed33f4a3079aceac4ef5fb90e1afe94d708dc80c  assets/certificates/comptia-network-plus.pdf
+          18429854a928a8e1e45b8811f120b2c57ed50cd851cb30b1dec7c67f236788fb  assets/certificates/comptia-network-plus.png
+          0ee27d46b30fb066a004724e515ef6aa3fce535a38995630fc272cf94d4cc94a  assets/certificates/comptia-secai-plus.pdf
+          845d10cc32c3ca9c1cd683b50ea4153d2fdc7bc7c47df3e2cce7dd36b7163b9c  assets/certificates/comptia-secai-plus.png
+          caed8e67546361d18853d13639e0bc50f18e15992099987173a4953b3badd9ab  assets/certificates/comptia-security-plus.pdf
+          e040e04693b72d0838bcda07d2ec097dbb7348c172c2570408061dc4d5f47591  assets/certificates/comptia-security-plus.png
+          d5c0e383a8bea72572e29613cdb400d19cbbf4c3a05743416af3d532f421f87c  assets/certificates/comptia-securityx.pdf
+          fbb88878d3e49b36e61e4b403162b81d0cdec2aefdebeaccdd3f12e870c0d322  assets/certificates/comptia-securityx.png
+          55b66679b122b9cef44ed7e3f5add4a083d2eff6471a90971428c89e355ac7bd  assets/certificates/fortinet-fca.pdf
+          8d81cbf43429b9963ce460dbf05c21b5fc0701878a0a018c98a2537293b9c0cd  assets/certificates/fortinet-fca.png
+          1d31f17673d32eaf10432bf9d3324d9c65b3b8c8fd26fef78c851322fa1d44e2  assets/certificates/fortinet-nse3.pdf
+          c70d21cb4a6e21deb619c42965ed29622bd95f528302485fb1777d466e30635f  assets/certificates/fortinet-nse3.png
+          eddc5567f85115db240695ad7aa90e1e2e0a9bd485307027a82ee2d3f9c4faa2  assets/certificates/github-actions.pdf
+          e8784834ee0c4e597331347aa5f042c663ae89028ce5499f998798000577ba97  assets/certificates/github-actions.png
+          367a54091263b88afad431e44d3e152a36390d51ad3f623649848af407d5d181  assets/certificates/terraform-associate.pdf
+          e8bc5a8ed97c8effecc8e846ef3d94df4917e2d332677da1a5427ad5542fc2cf  assets/certificates/terraform-associate.png
+          7e230cbbee2cbca1c4e4680e6d5179629d3c170d8f67bf39e3cc53113703d6dd  assets/evan.webp
+          fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e  assets/inter-bold.ttf
+          a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50  assets/inter-regular.ttf
+          4114aac720ff03d63efc4cf2b3303683c149b8e9db5fd2422d3674e01b364ea5  assets/projects/property-compare.jpeg
+          a7b1de39274ea149b6f2b34ba324cb223045f00078803ca59fc7567e53aa6966  assets/projects/property-cover-v14.webp
+          5bb2fc61273c425b6d9b649b78ebbc55f42d6e63048c6f354e2d0a84906c34e8  assets/projects/property-cover.webp
+          7f41a832aee5237a496bb1e8a5d6af8a3a1e3913ad7203e5b0ac11bbc7bc5f3e  assets/projects/property-search.jpeg
+          9e9bddf9b1740cba4be55fa0a7dcd7df594027ed0bddc7d78334342b78a75338  assets/technologies/SOURCES.txt
+          946ce9ce2e6a2513846c2ec90095fd1938ee079d8aa0f5ac2039db7cb37532bb  assets/technologies/argocd.svg
+          3a4720542e42a50cd738f6150f54efe8161c1aaed601af07ea4ad3a19d5f18c2  assets/technologies/aws.svg
+          7923db83e3f9755bd412241a683fa996fb7a9d0259b5084de449e6be92f7ca20  assets/technologies/azure.svg
+          8e9b1f859331c8d11571e77b1371c5d7ac7e380abfcd2f31160ed81dc37de403  assets/technologies/bash.svg
+          8cce48da91084256f15653e02bfd7046ccb34489d030cb1aa34dee766daad6b7  assets/technologies/c.svg
+          6d762b03f0815f114ac87e3caa3e3463c5c6ef1d39f4f5493f8ddddff7aa380b  assets/technologies/docker.svg
+          3a2524052ccf301d1a239f20cfef98d655e060c51cc29c5e94c867913899a47e  assets/technologies/githubactions.svg
+          e08d528c64b270207927ef0d724c1db9ff8e659f908e6fb8bd05342d6ec3a7b3  assets/technologies/googlecloud.svg
+          2dec200d4e56521bec8dd463173c623b33b8c97e6159cac9b3ed00b6bff0f6ad  assets/technologies/grafana.svg
+          fb31e4163238978201cfde0601728ee5168b74e476c32c37739bed626fa281ae  assets/technologies/kubernetes.svg
+          7923db83e3f9755bd412241a683fa996fb7a9d0259b5084de449e6be92f7ca20  assets/technologies/microsoft-azure.svg
+          5eff21a93a1cd31f981b6e4816bcb7fc4273e909c389585290d9a1fa097d7d24  assets/technologies/ocaml.svg
+          71493b4a732f0532b3a03a7a95da3ee11a65766367c8303b901ffbe7bf91a3a2  assets/technologies/python.svg
+          0be6427291ae47f057b75f9010dffd6f58a40f0c83c43606ff68851cef1621dc  assets/technologies/terraform.svg
+          5a46e40a00b090cf2d2033e4d03211eb4b81abe20510c2cf669a78f214fde7fa  assets/training/aws-architecture-sysops.jpeg
+          75b51065ce46bc219e6a5a6177ff43e53ee2bdee33c2c70c34c54ef85f83e533  assets/training/enterprise-projects.jpeg
+          5935dcdc680d62160208f6a2fae76519f2e2da30063d50f6f72ee1575dd243c6  assets/training/kubernetes-platform.jpeg
+          a1ea860706321d9f71bdd525c15eb6277175bfa293d43125705343b1ed69f7c4  assets/training/mlops.jpeg
+          64179311c3b3d8c6f294c0e963ed3a7e9ede8783e63a061481e5ba1a67a51538  assets/training/terragrunt-devops.jpeg
+          2e7398faff81836661d32383625958f2a1d0dc091d18161645388336325b644b  assets/training/udemy-courses.jpeg
+          ba75905bca6a143b954be8ffb641a53eedc71c2d150db03b04be09311efdd6c4  assets/workspace.jpeg
+          68db4128de9226f07e06fdf315aaaaf9e901c12648070b343030f95c8b6980c9  index.html
+          eb3ad9b76ba44c6856111d249af661c26f3e2bc2ca8a181498a5deb74add66bb  portfolio-skills.css
+          958255082a3308b75895b54b011699ea829effa616b8e3828e487626e3180a41  portfolio-v10.css
+          6e1556bfcb33f0fb3c63f14ec278768b95c0fa0d782553292671935ab7ee6d77  portfolio-v11.css
+          be0ca6091b0028ec44e767e24f3d0fcf02313ccb08d744ef2b96f18bbcaf6ce4  portfolio-v12.css
+          dfac56f21e4b6067722d0cd5b67314e6e730010d3cbff33f2e8681c00112c181  portfolio-v13.css
+          e97477ec0b65f27bf6d5ef5c2603b8b7bc6857a734178d6d47298875098945ce  portfolio-v13.js
+          21b06d9ab3ecaa54ccbf21860f16cb4c57ed111cd0d62bdbbc73f3eb0f2c0b6a  portfolio-v14.css
+          1dd12a6b5448b1b68e8c31805df8ede0f6cb7d26e33b459af678f42395b2d7ee  portfolio-v14.js
+          6e1556bfcb33f0fb3c63f14ec278768b95c0fa0d782553292671935ab7ee6d77  style.css
+          CHECKSUMS
+          while IFS= read -r line; do
+            path="${line:66}"
+            mkdir -p "/tmp/portfolio-sync/$(dirname "$path")"
+            curl --fail --silent --show-error --location --retry 2 "$origin/$path" -o "/tmp/portfolio-sync/$path"
+          done < /tmp/portfolio-checksums
+          (cd /tmp/portfolio-sync && sha256sum --check /tmp/portfolio-checksums)
+          cp -R /tmp/portfolio-sync/. public/
+          touch public/.nojekyll
+      - name: Save the verified portfolio to the repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish latest portfolio with skills"
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
