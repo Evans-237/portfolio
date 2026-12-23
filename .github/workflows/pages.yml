@@ -1,0 +1,142 @@
+name: Publish professional portfolio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pages.yml
+      - public/**
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Import the existing public portfolio once
+        if: ${{ hashFiles('public/index.html') == '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin='https://evan-nguebou-portfolio.dicedokapi128.chatgpt.site'
+          mkdir -p public
+          while IFS= read -r path; do
+            mkdir -p "public/$(dirname "$path")"
+            curl --fail --silent --show-error --location --retry 2 "$origin/$path" -o "public/$path"
+          done <<'FILES'
+          app.js
+          assets/certificates/as-computer-science.pdf
+          assets/certificates/as-computer-science.png
+          assets/certificates/aws-solutions-architect.pdf
+          assets/certificates/aws-solutions-architect.png
+          assets/certificates/azure-fundamentals.pdf
+          assets/certificates/azure-fundamentals.png
+          assets/certificates/cisco-ccst.pdf
+          assets/certificates/cisco-ccst.png
+          assets/certificates/cka.pdf
+          assets/certificates/cka.png
+          assets/certificates/comptia-ccap.pdf
+          assets/certificates/comptia-ccap.png
+          assets/certificates/comptia-cloud-plus.pdf
+          assets/certificates/comptia-cloud-plus.png
+          assets/certificates/comptia-csae.pdf
+          assets/certificates/comptia-csae.png
+          assets/certificates/comptia-cscp.pdf
+          assets/certificates/comptia-cscp.png
+          assets/certificates/comptia-cysa-plus.pdf
+          assets/certificates/comptia-cysa-plus.png
+          assets/certificates/comptia-data-plus.pdf
+          assets/certificates/comptia-data-plus.png
+          assets/certificates/comptia-network-plus.pdf
+          assets/certificates/comptia-network-plus.png
+          assets/certificates/comptia-secai-plus.pdf
+          assets/certificates/comptia-secai-plus.png
+          assets/certificates/comptia-security-plus.pdf
+          assets/certificates/comptia-security-plus.png
+          assets/certificates/comptia-securityx.pdf
+          assets/certificates/comptia-securityx.png
+          assets/certificates/fortinet-fca.pdf
+          assets/certificates/fortinet-fca.png
+          assets/certificates/fortinet-nse3.pdf
+          assets/certificates/fortinet-nse3.png
+          assets/certificates/github-actions.pdf
+          assets/certificates/github-actions.png
+          assets/certificates/terraform-associate.pdf
+          assets/certificates/terraform-associate.png
+          assets/evan.webp
+          assets/inter-bold.ttf
+          assets/inter-regular.ttf
+          index.html
+          style.css
+          FILES
+          (cd public && sha256sum --check <<'CHECKSUMS'
+          ec1b693463411f6f599ec2c3ed630ce31d2122386d2791c7ac63acf7a10a9252  app.js
+          901dcd0d3f3f105bc2d8a382a936ecebcccda081b9a36f5aad4f4e5ddebb4fee  assets/certificates/as-computer-science.pdf
+          05ef1594627be9874c2333205408645b989309a5daef02c41828a14732813422  assets/certificates/as-computer-science.png
+          8d6634104e4634dd77cd1ad5a84676fa80ddb6d0fc18e787664388453627f46b  assets/certificates/aws-solutions-architect.pdf
+          0a879efa204e062d1089a337508c1e076029e801bc9d071b6622335ce3b001f9  assets/certificates/aws-solutions-architect.png
+          ba193188e90d073816bed1187d8de7159eb00dc1bbea0ee7786589dfd8825ca5  assets/certificates/azure-fundamentals.pdf
+          fd87d00712e40bc943809ea5124b6309057a2b46b547c2599db7fd40a8542e2b  assets/certificates/azure-fundamentals.png
+          385ba26b9ff36e193e312347ccda10ba989e9cf71a873879d18a1b76240d9347  assets/certificates/cisco-ccst.pdf
+          65d64fab515e726d2362583c8bf4d4ebc20507a66f4878be2714c723a1656071  assets/certificates/cisco-ccst.png
+          93dad479e1a525c07f4f6f8f0f3ae023a620e15028e0ef3926d3322f08f739e9  assets/certificates/cka.pdf
+          e434f003aae59feb0a84284a95a0fc9e6670c960a1d92d71dad53b6c1c34ae94  assets/certificates/cka.png
+          61b32a46c04785bb586a54b688d6444137278b24041f38f30e0633d6a4b6728e  assets/certificates/comptia-ccap.pdf
+          da1657af36ca49282b285bf16c9841869abe2c0c0dd84ec6aed299408212cee1  assets/certificates/comptia-ccap.png
+          487d114924772b24c22f96643df69172d7f737292e0a30a23acea0cd737f52bf  assets/certificates/comptia-cloud-plus.pdf
+          79567e4336555f45ef39cc525bdcba3bb223fd12507a485275338f395b403cd5  assets/certificates/comptia-cloud-plus.png
+          32a7f40b966d9182177835e8eb06233eb005e19192c6548b686d2feae3944093  assets/certificates/comptia-csae.pdf
+          13e6a8ddce5281074614a4e08653d9e801c052c1ee2d3b987671f2a0baf8af70  assets/certificates/comptia-csae.png
+          f7ab383be6e04803c14a96b41a063a6eaf77e49d9a12bb1fbe8b5c62e247e95f  assets/certificates/comptia-cscp.pdf
+          89944df2af3a8f0d3efcee1c84f3e8e4259516eeaf23aa5f19ce1ae2abae666c  assets/certificates/comptia-cscp.png
+          cf966a660194b2ee937360c38528e6a9d7914bddf555451ea261a01e264cc1d0  assets/certificates/comptia-cysa-plus.pdf
+          a5604476eb7b2ddad22fc5c2f9124adb9b9c84e830a4ca261369b276e617113e  assets/certificates/comptia-cysa-plus.png
+          81c5b9f9555ff2bcd43a809dfe492ff75df86f763ed6c5c50a9e5b9dfc15cd90  assets/certificates/comptia-data-plus.pdf
+          79148cd55364b0496c832e031e0e7f55b0edda6f877ac9971a4d4ac625f9544a  assets/certificates/comptia-data-plus.png
+          1b117c328bd0ad2a6debfcc5ed33f4a3079aceac4ef5fb90e1afe94d708dc80c  assets/certificates/comptia-network-plus.pdf
+          18429854a928a8e1e45b8811f120b2c57ed50cd851cb30b1dec7c67f236788fb  assets/certificates/comptia-network-plus.png
+          0ee27d46b30fb066a004724e515ef6aa3fce535a38995630fc272cf94d4cc94a  assets/certificates/comptia-secai-plus.pdf
+          845d10cc32c3ca9c1cd683b50ea4153d2fdc7bc7c47df3e2cce7dd36b7163b9c  assets/certificates/comptia-secai-plus.png
+          caed8e67546361d18853d13639e0bc50f18e15992099987173a4953b3badd9ab  assets/certificates/comptia-security-plus.pdf
+          e040e04693b72d0838bcda07d2ec097dbb7348c172c2570408061dc4d5f47591  assets/certificates/comptia-security-plus.png
+          d5c0e383a8bea72572e29613cdb400d19cbbf4c3a05743416af3d532f421f87c  assets/certificates/comptia-securityx.pdf
+          fbb88878d3e49b36e61e4b403162b81d0cdec2aefdebeaccdd3f12e870c0d322  assets/certificates/comptia-securityx.png
+          55b66679b122b9cef44ed7e3f5add4a083d2eff6471a90971428c89e355ac7bd  assets/certificates/fortinet-fca.pdf
+          8d81cbf43429b9963ce460dbf05c21b5fc0701878a0a018c98a2537293b9c0cd  assets/certificates/fortinet-fca.png
+          1d31f17673d32eaf10432bf9d3324d9c65b3b8c8fd26fef78c851322fa1d44e2  assets/certificates/fortinet-nse3.pdf
+          c70d21cb4a6e21deb619c42965ed29622bd95f528302485fb1777d466e30635f  assets/certificates/fortinet-nse3.png
+          eddc5567f85115db240695ad7aa90e1e2e0a9bd485307027a82ee2d3f9c4faa2  assets/certificates/github-actions.pdf
+          e8784834ee0c4e597331347aa5f042c663ae89028ce5499f998798000577ba97  assets/certificates/github-actions.png
+          367a54091263b88afad431e44d3e152a36390d51ad3f623649848af407d5d181  assets/certificates/terraform-associate.pdf
+          e8bc5a8ed97c8effecc8e846ef3d94df4917e2d332677da1a5427ad5542fc2cf  assets/certificates/terraform-associate.png
+          7e230cbbee2cbca1c4e4680e6d5179629d3c170d8f67bf39e3cc53113703d6dd  assets/evan.webp
+          fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e  assets/inter-bold.ttf
+          a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50  assets/inter-regular.ttf
+          511b6751d9d6b36b23718a9180ab75570cfe274bcc266662a221112c241270ba  index.html
+          4e10025e452b26765f37a37222303e4b4d631f480b3edb69ed0c9d924c8e2896  style.css
+          CHECKSUMS
+          )
+          touch public/.nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public
+          git commit -m "Import standalone portfolio assets"
+          git push origin HEAD:main
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Package portfolio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
